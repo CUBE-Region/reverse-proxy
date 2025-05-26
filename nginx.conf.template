@@ -1,0 +1,36 @@
+worker_processes auto;
+error_log /var/log/nginx/error.log warn;
+pid /var/run/nginx.pid;
+
+events {
+    worker_connections 1024;
+}
+
+stream {
+    resolver 100.100.100.100 valid=30s;
+
+    proxy_timeout 1h;
+    proxy_upload_rate 0;
+    proxy_download_rate 0;
+
+    tcp_nodelay on;
+
+    # for miniaturia / cocricot
+    server {
+        listen 25565;
+        proxy_pass cube_backend;
+    }
+    upstream cube_backend {
+        server ${CUBE_BACKEND_HOST}:25565;
+    }
+
+    # for vanilla
+    server {
+        listen 25567;
+        proxy_pass cube_vanilla_backend;
+    }
+    upstream cube_vanilla_backend {
+        zone upstream_dynamic 64k;
+        server ${CUBE_VANILLA_BACKEND_HOST}:25565 resolve;
+    }
+}
