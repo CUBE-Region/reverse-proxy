@@ -28,6 +28,7 @@ stream {
     server {
         listen 25567;
         proxy_pass cube_vanilla_backend;
+        proxy_protocol on;
     }
     upstream cube_vanilla_backend {
         zone upstream_dynamic 64k;
