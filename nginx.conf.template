@@ -19,6 +19,7 @@ stream {
     server {
         listen 25565;
         proxy_pass cube_backend;
+        proxy_protocol on;
     }
     upstream cube_backend {
         server ${CUBE_BACKEND_HOST}:25565;
